@@ -102,7 +102,7 @@ function rotemberg_weights(shares::Matrix{<:Real}, shocks::Vector{<:Real},
     abs(denom) < 1e-12 && error("Denominator near zero")
 
     alpha  = shocks .* cov_sk_X ./ denom
-    beta_k = cov_sk_Y ./ cov_sk_X
+    beta_k = [iszero(x) ? NaN : y / x for (x, y) in zip(cov_sk_X, cov_sk_Y)]
 
     return DataFrame(
         industry   = 1:K,
@@ -110,7 +110,7 @@ function rotemberg_weights(shares::Matrix{<:Real}, shocks::Vector{<:Real},
         cov_sk_X   = cov_sk_X,
         alpha      = alpha,
         beta_k     = beta_k,
-        alpha_beta = alpha .* beta_k,
+        alpha_beta = shocks .* cov_sk_Y ./ denom,
     )
 end
 

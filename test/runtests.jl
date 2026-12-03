@@ -77,3 +77,11 @@ end
     # Weights should differ from uniform
     @test collapsed_w.weight != collapsed.weight
 end
+
+using ShiftShareIV, Statistics, LinearAlgebra
+@testset "Zero first stage with a finite contribution" begin
+    S=[0.0 1.0 0.0; 0.5 0.5 0.0; 0.5 0.0 0.5; 0 0 1.0]; x=[0.,1.,-1.,0.]; y=[0.,2.,2.,0.]; g=[2.,1.,0.]
+    r=rotemberg_weights(S,g,x,y)
+    @test sum(r.alpha_beta) ≈ cov(S*g,y)/cov(S*g,x)
+    @test isnan(r.beta_k[1])
+end
