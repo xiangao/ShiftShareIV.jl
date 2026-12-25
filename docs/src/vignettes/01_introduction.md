@@ -4,16 +4,14 @@
 CurrentModule = ShiftShareIV
 ```
 
-Shift-share (or "Bartik") instruments combine local industry shares with
-national industry shocks to construct an instrument for local economic
-outcomes. They are the workhorse identification strategy in labour economics,
-trade, and urban economics.
+Suppose employment in the auto industry grows 10% nationally. What change would we predict
+in a county with half its employment in that industry? From autos alone we get 5%. We do the
+same calculation for each industry and add. We often use this shift-share or “Bartik”
+instrument in labor, trade and urban economics.
 
-The core idea: locations that happened to specialise in fast-growing
-industries at baseline will, through no fault of their own, receive larger
-labour-demand shocks later. If those baseline shares are exogenous (GPSS
-view) or the national shocks are as-if-random (BHJ view), the instrument is
-valid.
+The more workers we had in the industries that subsequently grew fast the bigger the
+predicted increase in demand for labor. We can argue for exogeneity of the initial shares as
+in GPSS or for as good as random assignment of the national shocks as in BHJ.
 
 ## Setup
 

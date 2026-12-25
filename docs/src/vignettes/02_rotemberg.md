@@ -11,10 +11,9 @@ the **Rotemberg weights** $\alpha_k$.
 
 $$\hat\beta^{SS} = \sum_{k=1}^{K} \alpha_k \hat\beta_k$$
 
-This decomposition is not just a mathematical curiosity. It tells you
-*which industry shares are doing the identifying work* and *what the
-industry-specific IV estimates say*. Both pieces of information are needed
-to evaluate the plausibility of the identifying assumption.
+Suppose one industry gets half the weight. What estimate would we have got using that
+industry’s share alone as the instrument? I would want to see both the weight and the
+estimate before deciding how plausible I find the identifying assumption.
 
 ## Setup
 
@@ -146,8 +145,9 @@ end
 
 ## What concentration looks like in a bad case
 
-Artificially give industry 1 a large, negative share that covaries with
-unobservables. Watch what happens to the Rotemberg weights:
+Let’s add 0.4 times an unobserved variable to the share of industry 1. We put a floor of
+0.01 on the result and divide all the shares by their new sum. How much do the Rotemberg
+weights change?
 
 ```@example rw
 Random.seed!(11)

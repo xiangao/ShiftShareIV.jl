@@ -4,11 +4,10 @@
 CurrentModule = ShiftShareIV
 ```
 
-Borusyak, Hull, and Jaravel (2022) provided an alternative view of the
-shift-share instrument: instead of treating shares as the source of
-identifying variation (GPSS), treat the **shocks** as as-if-randomly
-assigned across industries. Under this view, the shares are just exposure
-weights that aggregate the shocks to the location level.
+What if we think an industry’s share in a city is correlated with the outcome error? Instead
+of relying on the shares as in GPSS we can follow Borusyak, Hull, and Jaravel (2022) and
+assume the **shocks** are as good as randomly assigned across industries. We use the shares
+to measure how much of each shock a city gets.
 
 This shock view has a key practical consequence for **inference**. Standard
 errors clustered at the location level underestimate uncertainty because the
@@ -67,8 +66,8 @@ first(collapsed, 6)
 
 ## Numerical equivalence
 
-The BHJ theorem says the weighted 2SLS at the shock level is numerically
-equivalent to the 2SLS at the location level (under no controls). Verify:
+Let’s do 2SLS twice with no controls. First we use one row per location. Then we use one row
+per shock and weight the rows. By the BHJ result we should get exactly the same coefficient.
 
 ```@example bhj
 # Location-level 2SLS (Wald estimator)
@@ -153,11 +152,10 @@ ss_bhj = lm(@formula(Y_agg ~ Xhat), collapsed2,
 ```
 
 !!! note
-    The two-stage GLM approach gives the same point estimate but
-    **incorrect standard errors** (they treat the first-stage fitted values
-    as known). For valid inference, use the closed-form HC/cluster SEs on
-    the shock-level data directly, or a dedicated IV package that propagates
-    first-stage uncertainty.
+    Why not read off the standard error from the second GLM? We get the right
+    coefficient but we treat the fitted values from the first GLM as known. We can use
+    the HC or cluster formula directly on the shock data or use an IV routine that
+    allows for estimation of the first stage.
 
 ## Optional location weights
 

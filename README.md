@@ -1,9 +1,6 @@
 # ShiftShareIV.jl
 
-`ShiftShareIV.jl` contains the pieces I usually want when working with
-shift-share, or Bartik, instruments: construct the instrument, inspect the
-Goldsmith-Pinkham, Sorkin, and Swift Rotemberg weights, and collapse the data to
-the shock level following Borusyak, Hull, and Jaravel.
+Suppose I have the industry shares and the shocks. I use `ShiftShareIV.jl` to form the Bartik or shift-share instrument. Which industries matter most? We can look at the Rotemberg weights of Goldsmith-Pinkham, Sorkin, and Swift. We can also do the calculation with one observation per shock as in Borusyak, Hull, and Jaravel.
 
 ## Installation
 

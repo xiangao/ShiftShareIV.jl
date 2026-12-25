@@ -31,8 +31,9 @@ end
 """
     rotemberg_weights(shares, shocks, X; center=true)
 
-Compute GPSS (2020) Rotemberg weights: the decomposition of the shift-share IV
-estimate into a weighted average of K just-identified IV estimates, one per industry.
+Say we have K industries. We could do K IV regressions using just one industry share at a
+time. What weights on these K estimates would give us the shift-share IV estimate? Here we
+calculate the Rotemberg weights as in GPSS (2020).
 
 # Arguments
 - `shares`: L × K matrix of industry shares.
@@ -117,10 +118,10 @@ end
 """
     bhj_collapse(shares, shocks, Y, X; weights=nothing)
 
-Collapse a location-level dataset to a shock (industry) level dataset, following
-Borusyak, Hull, Jaravel (2022). The resulting shock-level regression is equivalent
-to the location-level shift-share IV regression but makes the identifying assumption
-(shocks are as-if-random) more transparent.
+Suppose we want to argue that the shocks are as good as randomly assigned. It helps to see
+the regression with one row per industry. Following Borusyak, Hull, Jaravel (2022) we
+aggregate over locations in such a way that we get back the location-level shift-share IV
+coefficient.
 
 # Arguments
 - `shares`: L × K matrix of shares (rows = locations, cols = industries).

@@ -104,10 +104,10 @@ for row in eachrow(first(agg, 5))
 end
 ```
 
-Every reported quantity matches GPSS to three decimals: the instrument
-(correlation 1.0), the positive/negative weight split (0.059 / 0.941), and the
-five most influential industries — Electronic Computers, Games & Toys, Household
-Audio/Video, Telephone/Telegraph, Computer Peripherals.
+I get a correlation of 1.0 between the two instruments. Of the absolute weight 0.059 goes to
+the negative weights and 0.941 to the positive ones. I also get the same five leading
+industries as GPSS, Electronic Computers, Games & Toys, Household Audio/Video,
+Telephone/Telegraph and Computer Peripherals. The numbers agree to three decimals.
 
 ## Takeaways
 
